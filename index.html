@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>M Store</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+</head>
+
+<body>
+
+<div id="invoicePreview">
+<div class="container">
+
+    <!-- الشعار -->
+    <div class="header">
+       <img src="${logoSrc}" class="logo">
+
+        <div class="storeInfo">
+            <h1>M Store</h1>
+            <p>
+                صفحة متخصصة بشحن ملابس الأطفال من أرقى البراندات الإنكليزية
+            </p>
+        </div>
+    </div>
+
+    <!-- بيانات العميل -->
+    <div class="card">
+
+        <h2>بيانات العميل</h2>
+
+        <input
+            type="text"
+            id="customerName"
+            placeholder="اسم العميل">
+
+        <input
+            type="text"
+            id="phone"
+            placeholder="رقم الهاتف">
+
+        <select id="governorate">
+            <option value="">اختر المحافظة</option>
+
+            <option>بغداد</option>
+            <option>أربيل</option>
+            <option>السليمانية</option>
+            <option>دهوك</option>
+            <option>نينوى</option>
+            <option>كركوك</option>
+            <option>صلاح الدين</option>
+            <option>الأنبار</option>
+            <option>ديالى</option>
+            <option>بابل</option>
+            <option>كربلاء</option>
+            <option>النجف</option>
+            <option>القادسية</option>
+            <option>المثنى</option>
+            <option>واسط</option>
+            <option>ذي قار</option>
+            <option>ميسان</option>
+            <option>البصرة</option>
+        </select>
+
+        <input
+            type="text"
+            id="address"
+            placeholder="العنوان الكامل">
+
+        <select id="deliveryType">
+            <option value="5000">
+                توصيل - 5000 د.ع
+            </option>
+
+            <option value="0">
+                توصيل مجاني
+            </option>
+        </select>
+
+    </div>
+
+    <!-- المنتجات -->
+    <div class="card">
+
+        <div class="productsHeader">
+
+            <h2>المنتجات</h2>
+
+            <button
+                type="button"
+                class="addBtn"
+                onclick="addProduct()">
+                + إضافة منتج
+            </button>
+
+        </div>
+
+        <div id="products"></div>
+
+        <div class="note">
+            الحد الأقصى 6 منتجات في الفاتورة الواحدة
+        </div>
+
+    </div>
+
+    <!-- إنشاء الفاتورة -->
+<div class="card">
+
+    <input
+    type="text"
+    id="searchInvoiceNo"
+    placeholder="رقم الفاتورة">
+
+    <button
+    type="button"
+    onclick="loadInvoice()">
+    استرجاع فاتورة
+    </button>
+<button
+type="button"
+onclick="updateInvoice()">
+تحديث الفاتورة
+</button>
+    <br><br>
+
+    <button
+id="mainBtn"
+class="createBtn"
+onclick="createInvoice()">
+إنشاء الفاتورة
+</button>
+<button type="button"
+id="deleteInvoiceBtn"
+onclick="deleteInvoice()"
+style="display:none;background:#dc3545;">
+🗑 حذف الفاتورة
+</button>
+</div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
